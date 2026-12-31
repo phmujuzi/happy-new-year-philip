@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #0A0C08;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Soft, slowly drifting organic gradient backdrop (#0A0C08 -> #1B1F18 -> #2E3D10 -> #8DB120) */
+.bg-festive-base {
+  background: linear-gradient(
+    180deg,
+    #0A0C08 0%,
+    #121610 22%,
+    #1B1F18 42%,
+    #253013 60%,
+    #2E3D10 74%,
+    #526A16 88%,
+    #8DB120 100%
+  );
+}
+
+@keyframes driftA {
+  0%, 100% {
+    transform: translate3d(-6%, 2%, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(8%, -4%, 0) scale(1.12);
+    opacity: 0.95;
+  }
+}
+
+@keyframes driftB {
+  0%, 100% {
+    transform: translate3d(7%, -3%, 0) scale(1.08);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-9%, 5%, 0) scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+@keyframes driftC {
+  0%, 100% {
+    transform: translate3d(0%, 4%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+.aurora-drift-a {
+  animation: driftA 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-drift-b {
+  animation: driftB 23s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-drift-c {
+  animation: driftC 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes glintTwinkle {
+  0%, 100% {
+    transform: scale(0.35) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.15) rotate(22deg);
+    opacity: 1;
+  }
+}
+
+.glint-twinkle {
+  animation: glintTwinkle 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-6px); }
+  72% { transform: translateX(5px); }
+  88% { transform: translateX(-2px); }
+}
+
+.animate-shake {
+  animation: inputShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes cardSlideUp {
+  0% {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-card-up {
+  animation: cardSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes writeReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.animate-write-reveal {
+  animation: writeReveal 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-drift-a,
+  .aurora-drift-b,
+  .aurora-drift-c,
+  .glint-twinkle,
+  .animate-card-up,
+  .animate-write-reveal {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
